@@ -3,6 +3,14 @@
 Capri 2.5 is the full app build, tested headless; see CHANGELOG and docs/reports for current counts. Animation: 24 generated hand-animated clips at 24fps from Pain's references (no teeth; mouth open only per expression plan in docs/GENERATED-ART.md; docs/previews/*.gif for approval; excluded from zip). QA grades B-range overall; below B named: sad C+ (small/static), asleep C (squashed curl), colour-change C+ (flourish only, colour swap is engine preset), engine + interaction wiring + sectioned onboarding done. Uses audit: docs/USES.md. Keyframes: docs/KEYFRAME-PLAN.md. Onboarding: docs/ONBOARDING-PLAN.md. Rig: docs/RIG-FLAGS.md. Remaining work, in order, with acceptance criteria.
 Read `docs/PAIN-ACTIONS.md` first: several items wait on Pain.
 
+Window: on Windows `surface_ui.SurfaceUI` draws her; `ui_orb.OrbUI` is its
+base class and fallback. Never set `-alpha` or `-transparentcolor` on that
+window: they break `UpdateLayeredWindow`. Clip timing lives in the manifest's
+`timelines` (built by tools/build_smooth_motion.py). Timelines with `of`
+are other ways to play an action; `SurfaceUI._pick_way` chooses. The board
+ride's motion is capri/ride.py and its drawings keep to the same beats.
+Speech in: capri/microphone.py + `speaking.SherpaAsrStt`. Unverified items: docs/reports/2026-12-31-natural-motion-and-look.md.
+
 ## Do-not-break rules
 
 - Screen watching off = blind even when summoned; capture adapter

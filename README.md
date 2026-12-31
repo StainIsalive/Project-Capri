@@ -30,8 +30,11 @@ and finishes with live brain, voice and summon checks.
 ## Everyday controls
 
 - Summon: `Ctrl+Alt+C` by default
-- Talk: `Ctrl+Alt+T` by default; press once to record, again to
-  stop/send or review the transcript
+- Talk: `Ctrl+Alt+T` by default; press once and speak. She answers
+  when you stop, or lets you check the words first (your choice in
+  setup). Talking needs one free 482MB download, offered by
+  `python -m capri setup senses`; it then works offline and your
+  voice stays on the PC
 - Hide: `Ctrl+Alt+H` by default
 - Floating icons: message, microphone, settings, hide
 - Settings: nearly every config field, grouped naturally with

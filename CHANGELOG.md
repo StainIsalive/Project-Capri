@@ -1,5 +1,55 @@
 # Changelog
 
+## 2.5 — 2026-12-31 (talking to her works; the board ride)
+Speech in was broken twice over: no speech model was installed, and
+ffmpeg was asked for a microphone called "default", which Windows
+does not have. Setup now offers Parakeet (482MB, free, offline,
+fingerprint checked) and the default microphone is recorded
+directly. With auto-send on she notices when you stop talking.
+Stopping a recording no longer flashes a false error. Wake by name
+now works with these ears, and ignores quiet rooms.
+Her desk is her hoverboard: instead of only walking she rides it
+(kickflip or near-fall), and it sometimes bumps her mid-yawn.
+Sitting has no visible loop; every action ends before the next
+starts; talking, listening and thinking happen on the board. All
+clips share one flat-ink style. Walking keeps her height and place.
+
+## 2.5 — 2026-12-31 (hand-drawn motion, real weight)
+Idle and sitting no longer use invented in-between frames (they
+smeared her legs). Idle, sitting, speaking, greeting and blush
+play only real drawings, 12 a second, with unmoving parts locked.
+capri/weight.py adds spring motion for drags, pokes, landings,
+the pointer and the loudness of her own voice; it comes to rest.
+With cloud "first", drag and poke remarks never call the cloud
+live; light requests use gpt-oss-20b, which also covers for the
+120b model when it answers HTTP 429.
+
+## 2.5 — 2026-12-31 (cloud first, instant reactions, natural voice)
+New cloud mode "first": every chat uses the cloud model, local
+only when offline or without a key; Discord guests stay local.
+Hosted requests now send a User-Agent (Groq answered 403 to
+Python's default). Reactions are written ahead while idle
+(ready_lines.json) so pokes answer at once. Speech keeps curly
+apostrophes, dashes and ellipses, varies pace and pauses, and is
+levelled. Tests can no longer write to the real ~/.capri.
+Checked against real Groq replies: about a second each.
+
+## 2.5 — 2026-12-31 (Gemma, faster prompts, real pitch)
+Local chat model is now gemma3:4b in Pain's config (backup:
+~/.capri/config-before-gemma.toml). Every request starts with
+the same character text and later notes ride in the user turn,
+so local models re-read only what changed. Voice pitch now
+changes Kokoro's pitch, not its speed. Buttons under her fade
+out while unused. Voice samples: docs/previews/voices.
+
+## 2.5 — 2026-12-31 (natural motion, Windows fixes, new look)
+New per-pixel-alpha window (smooth edges, correct DPI size,
+refresh-synced), icon dock, rounded bubble, rebuilt settings
+window, pose timelines with springs instead of dissolves,
+phrase-by-phrase speech, model kept warm, Windows bug fixes.
+CAPRI_RENDERER=tk forces the old window. Report
+docs/reports/2026-12-31-natural-motion-and-look.md.
+
 ## 2.5 — 2026-12-31 (Kokoro still failing / SAPI lang)
 Pain repeat voice-test: No lexicon, pitch=0, PowerShell NOT
 FOUND, SAPI "'speak' requires attribute 'lang'". SSML now
