@@ -9,6 +9,11 @@ window: they break `UpdateLayeredWindow`. Clip timing lives in the manifest's
 `timelines` (built by tools/build_smooth_motion.py). Timelines with `of`
 are other ways to play an action; `SurfaceUI._pick_way` chooses. The board
 ride's motion is capri/ride.py and its drawings keep to the same beats.
+After changing any drawing run `python tools/sharpen_drawings.py`: she is
+drawn from the 528px copies in assets/character/sharp (named by checksum), and
+a drawing without one shows as it is. It also turns a pink suit red.
+AI video: tools/make_video_pack.py writes the shots, tools/runway_clip.py makes
+one (dry run without --go; every --go spends Pain's credit, so ask first).
 Speech in: capri/microphone.py + `speaking.SherpaAsrStt`. Unverified items: docs/reports/2026-12-31-natural-motion-and-look.md.
 
 ## Do-not-break rules

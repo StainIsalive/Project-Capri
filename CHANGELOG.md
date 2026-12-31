@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.5 — 2026-12-31 (audit: sharp, one outfit, better manners)
+Every drawing has a clean copy at twice the size in
+assets/character/sharp; the originals are untouched. Her suit is
+red in every action (it was hair pink in the greeting, summon, walk,
+drag and blush). A drawing that is missing no longer fails each
+tick: she holds her last pose.
+A drag or poke never talks over what she is already saying.
+She steps aside for full-screen games, videos and slideshows and
+comes back after; called up during one, she stays. A turned screen
+or a changed display scale is followed.
+Microphone problems are said once. "Copy what she said" is in her
+right-click menu. Settings lost the "(Recommended.)" notes, the
+repeated headings and the Tk icon. The setup test no longer
+depends on what is installed on the PC.
+
 ## 2.5 — 2026-12-31 (talking to her works; the board ride)
 Speech in was broken twice over: no speech model was installed, and
 ffmpeg was asked for a microphone called "default", which Windows
