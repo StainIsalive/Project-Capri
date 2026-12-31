@@ -1,0 +1,107 @@
+# Capri 2.5 config — copy to capri.toml (or ~/.capri/config.toml) and edit,
+# or run: python -m capri setup
+# No secrets ever live here. Defaults are the safe ones.
+
+[agent]
+# Her name. Capri is her working name; rename her any time.
+name = "Capri"
+
+# Screen watching (brief section 4). Off = she cannot see the screen
+# at all, even when summoned.
+screen_watching = false
+
+# Summon by saying her name (brief section 3). WARNING: this means
+# background listening, which DeepWare's push-to-talk rule forbids.
+# Off by default; opt in only deliberately. Needs whisper.cpp +
+# ffmpeg (see docs/GETTING-IT.md).
+wake_word = false
+
+# Cloud reasoning (brief section 5): "off" | "ask" | "decide".
+# "ask" surfaces a question, never escalates silently. Provider/model
+# blank until Pain/colleague choose; key comes from the env var NAMED
+# here, never from this file. Note DeepWare's open-models-only rule —
+# see ARCHITECTURE.md before pointing this at a closed-model host.
+cloud = "off"
+cloud_base_url = ""
+cloud_model = ""
+cloud_api_key_env = "CAPRI_CLOUD_API_KEY"
+
+nap_minutes = 15
+insomniac = false
+hotkey = "ctrl+alt+space"
+# She speaks greeting + replies aloud by default when sounds are on.
+# Test: python -m capri voice-test
+speak_replies = true
+sounds_enabled = true
+voice_name = ""      # blank = Windows default voice; doctor lists them
+voice_rate = 0       # -10 slow .. 10 fast
+voice_pitch = 2      # -10 low .. 10 high (brief: a little high-pitched)
+voice_volume = 100   # 0-100
+
+# Blank = auto-discover deepware.toml ($DEEPWARE_CONFIG,
+# ./deepware.toml, ~/.deepware/deepware.toml). deepware_dir = folder
+# containing the deepware/ package, for the Capri -> DeepWare bridge.
+deepware_config = ""
+deepware_dir = ""
+
+# Vision model for screen commenting (blank = text-only brain, e.g.
+# qwen2.5-coder cannot see images). See docs/GETTING-IT.md.
+vision_model = ""
+
+# Voice in: whisper.cpp binary/model (blank = search PATH / unset).
+whisper_bin = ""
+whisper_model = ""
+mic_device = ""
+
+# Her three colours — mane / face / outline (Pain's inspiration:
+# glitter magenta-pink mane, electric green face, purple outline).
+# Three variations: "glitter-riot" (inspiration), "imperial"
+# (DeepWare purple/gold/red), "toxic-ice" (cyan/lime/hot pink).
+# Adjust any slot to any hex; preset becomes "custom".
+# Easier: python -m capri colors   ·   or right-click Capri.
+color_preset = "glitter-riot"
+color_primary = "#ff145e"
+color_secondary = "#16e065"
+color_accent = "#7b2ff7"
+
+setup_completed = false
+# Last full setup generation finished. 0 = never / legacy config.
+# When Capri updates its setup version, a lower number here makes
+# fresh onboarding run on first start, keeping your choices as
+# defaults. Finishing setup writes the current number for you.
+setup_version = 0
+
+# Discord call presence (docs/DISCORD-CALLS.md): she joins a voice
+# channel as her own bot. Token NEVER here — discord_token_env is
+# the NAME of the env var holding it (setx CAPRI_DISCORD_TOKEN ...).
+discord_enabled = false
+discord_application_id = ""
+discord_guild_id = ""
+discord_channel_id = ""
+discord_channel_name = ""
+discord_owner_user_id = ""
+discord_token_env = "CAPRI_DISCORD_TOKEN"
+discord_transport = "auto"
+discord_stt = "auto"
+discord_hex_bin = ""
+discord_announcement = ""
+discord_transcript_notes = false
+
+# Speaking stack: auto = best FREE (Kokoro via sherpa-onnx, else
+# SAPI fallback labelled). Paid only if you explicitly pick one;
+# auto/switching never picks paid. Costs in Settings > Senses.
+tts_engine = "auto"        # auto|sherpa-kokoro|sapi|elevenlabs|openai-tts|azure-tts
+tts_voice = "af_heart"     # Kokoro voice picker
+tts_model_dir = ""         # blank = ~/.capri/voices/kokoro-int8-multi-lang-v1_0
+stt_mode = "auto"          # auto|hex|sherpa-asr|whisper|openai-stt|deepgram|azure-stt
+paid_voice_api_key_env = "CAPRI_PAID_VOICE_API_KEY"  # NAME only, never the key
+paid_voice_id = ""
+paid_voice_model = ""
+paid_voice_region = ""
+
+# Everyday-breaking hotkeys (ctrl+c copy, ctrl+t new tab) move to
+# safer keys automatically on load/startup, with a plain notice.
+# hotkey_overrides is written ONLY when you explicitly confirm
+# Keep in setup/settings, e.g. hotkey_overrides = "hotkey=ctrl+c".
+hotkey_overrides = ""
+hotkey_migration_notice = ""
